@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nos Nard — Тайный Санта</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at top left,#7543a7,transparent 45%),
+    linear-gradient(145deg,#160b29,#35145b,#180d30);
+  overflow: hidden;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  font-size: 20px;
+  color: #ffffff99;
+}
+
+.snow span {
+  position: absolute;
+  top: -30px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.card {
+  width: 100%;
+  max-width: 430px;
+  padding: 38px 25px;
+  text-align: center;
+  border-radius: 30px;
+  background: #291542e8;
+  border: 1px solid #ffffff25;
+  box-shadow: 0 20px 70px #0007;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(25px) scale(.95)}
+  to {opacity:1; transform:translateY(0) scale(1)}
+}
+
+.logo {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: #d7a8ff;
+}
+
+.emoji {
+  font-size: 65px;
+  margin: 15px 0;
+}
+
+h1 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.subtitle {
+  color: #cbb8df;
+  font-size: 15px;
+}
+
+.name {
+  margin: 25px 0;
+  font-size: 43px;
+  font-weight: 900;
+  background: linear-gradient(90deg,#fff,#d5a4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.message {
+  color: #e4d8f1;
+  line-height: 1.7;
+}
+
+.line {
+  height: 1px;
+  background: #ffffff25;
+  margin: 25px 0;
+}
+
+.footer {
+  color: #bca7d1;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+<body>
+
+<div class="snow" id="snow"></div>
+
+<div class="card">
+  <div class="logo">NOS NARD PRESENTS</div>
+  <div class="emoji">🎅🏻🎁</div>
+
+  <h1>Тайный Санта</h1>
+  <div class="subtitle">Твой секретный получатель:</div>
+
+  <div class="name" id="recipient">🤫</div>
+
+  <div class="message">
+    Именно этому человеку ты готовишь подарок!<br><br>
+    Никому не раскрывай свой секрет.<br>
+    Пусть новогодняя магия сохранится! 🎄
+  </div>
+
+  <div class="line"></div>
+
+  <div class="footer">
+    HAPPY NEW YEAR · NOS NARD
+  </div>
+</div>
+
+<script>
+const participants = {
+  "misha-7f3a": "Ваня",
+  "vanya-2c9d": "Слава",
+  "slava-8b1e": "Миша"
+};
+
+const params = new URLSearchParams(location.search);
+const code = params.get("gift");
+
+const recipient = participants[code];
+
+document.getElementById("recipient").textContent =
+  recipient || "Секрет не найден";
+
+if (!recipient) {
+  document.querySelector(".message").textContent =
+    "Проверь свою ссылку и попроси организатора прислать правильную.";
+}
+
+// Снег
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 35; i++) {
+  const flake = document.createElement("span");
+  flake.textContent = Math.random() > .5 ? "❄" : "✦";
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.animationDuration = (8 + Math.random() * 12) + "s";
+  flake.style.animationDelay = (-Math.random() * 15) + "s";
+  flake.style.opacity = Math.random() * .7 + .2;
+  snow.appendChild(flake);
+}
+</script>
+
+</body>
+</html>
