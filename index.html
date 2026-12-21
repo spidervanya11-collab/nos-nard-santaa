@@ -135,11 +135,14 @@ h1 {
 </div>
 
 <script>
-const participants = {
-  "misha-7f3a": "Ваня",
-  "vanya-2c9d": "Слава",
-  "slava-8b1e": "Миша"
-};
+const hidden = "eyJtaXNoYS03ZjNhIjoiXHUwNDIxXHUwNDNiXHUwNDMwXHUwNDMyXHUwNDMwIiwidmFueWEtMmM5ZCI6Ilx1MDQxY1x1MDQzOFx1MDQ0OFx1MDQzMCIsInNsYXZhLThiMWUiOiJcdTA0MTJcdTA0MzBcdTA0M2RcdTA0NGYifQ==";
+const participants = JSON.parse(
+  decodeURIComponent(
+    Array.from(atob(hidden), c =>
+      "%" + c.charCodeAt(0).toString(16).padStart(2, "0")
+    ).join("")
+  )
+);
 
 const params = new URLSearchParams(location.search);
 const code = params.get("gift");
